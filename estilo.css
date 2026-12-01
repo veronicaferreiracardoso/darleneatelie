@@ -265,3 +265,8 @@ blockquote { margin: 28px 0 0; padding: 0 0 0 22px; border-left: 2px solid var(-
 .retrato-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(49, 88, 50, 0) 55%, rgba(36, 67, 42, .75) 100%); }
 .retrato-mono { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); width: 34px; height: auto; z-index: 1; opacity: .9; }
 @media (max-width: 619px) { .retrato-foto { aspect-ratio: 4 / 4.4; } }
+/* Retrato novo (dez/2026): mantém a proporção original da foto e deixa o rosto mais visível */
+.retrato-foto { aspect-ratio: 877 / 960; }
+.retrato-foto img:first-child { opacity: .58; object-position: left center; filter: grayscale(1) contrast(1.08) brightness(1.12); }
+.retrato-foto::after { background: linear-gradient(180deg, rgba(49, 88, 50, 0) 62%, rgba(36, 67, 42, .7) 100%); }
+@media (max-width: 619px) { .retrato-foto { aspect-ratio: 877 / 960; } }
