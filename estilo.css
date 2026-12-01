@@ -272,3 +272,5 @@ blockquote { margin: 28px 0 0; padding: 0 0 0 22px; border-left: 2px solid var(-
 @media (max-width: 619px) { .retrato-foto { aspect-ratio: 877 / 960; } }
 /* Coração de linha na frase do cartão do topo */
 .hero-frase .coracao { width: .8em; height: .8em; vertical-align: -.05em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-left: .15em; }
+/* Frase do cartão do topo: centralizada, em duas linhas equilibradas */
+.hero-frase { left: 50%; right: auto; transform: translateX(-50%); width: 82%; max-width: 330px; text-wrap: balance; letter-spacing: .01em; }
