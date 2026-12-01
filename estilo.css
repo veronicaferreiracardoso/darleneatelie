@@ -270,3 +270,5 @@ blockquote { margin: 28px 0 0; padding: 0 0 0 22px; border-left: 2px solid var(-
 .retrato-foto img:first-child { opacity: .58; object-position: left center; filter: grayscale(1) contrast(1.08) brightness(1.12); }
 .retrato-foto::after { background: linear-gradient(180deg, rgba(49, 88, 50, 0) 62%, rgba(36, 67, 42, .7) 100%); }
 @media (max-width: 619px) { .retrato-foto { aspect-ratio: 877 / 960; } }
+/* Coração de linha na frase do cartão do topo */
+.hero-frase .coracao { width: .8em; height: .8em; vertical-align: -.05em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-left: .15em; }
