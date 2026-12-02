@@ -434,5 +434,15 @@ document.querySelectorAll('a[href="#duvidas"]').forEach(function (a) {
   itens.forEach(function (el) { obs.observe(el); });
 })();
 </script>
+<!-- Contador de visitas (GoatCounter: gratuito, sem cookies). Só conta no site publicado, não na prévia. -->
+<script>
+if (location.hostname === 'www.darleneatelie.com.br') {
+  var gc = document.createElement('script');
+  gc.async = true;
+  gc.src = 'https://gc.zgo.at/count.js';
+  gc.setAttribute('data-goatcounter', 'https://darleneatelie.goatcounter.com/count');
+  document.body.appendChild(gc);
+}
+</script>
 </body>
 </html>
