@@ -274,3 +274,165 @@ blockquote { margin: 28px 0 0; padding: 0 0 0 22px; border-left: 2px solid var(-
 .hero-frase .coracao { width: .8em; height: .8em; vertical-align: -.05em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-left: .15em; }
 /* Frase do cartão do topo: centralizada, em duas linhas equilibradas */
 .hero-frase { left: 50%; right: auto; transform: translateX(-50%); width: 82%; max-width: 330px; text-wrap: balance; letter-spacing: .01em; }
+
+/* Topo com foto (mãos costurando): cores naturais, sombra verde embaixo para a frase */
+.hero-foto { padding: 0; }
+.hero-foto img { position: absolute; inset: 0; width: 100% !important; max-width: none !important; height: 100%; margin: 0 !important;
+  object-fit: cover; object-position: 55% 35%; filter: saturate(.85) contrast(1.03); }
+.hero-foto::after { content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(36, 67, 42, 0) 45%, rgba(36, 67, 42, .55) 72%, rgba(36, 67, 42, .92) 100%); }
+.hero-foto .hero-frase { z-index: 1; color: var(--marfim); }
+
+/* ---------- Instagram com as capas reais dos posts ---------- */
+.insta-fotos { grid-template-columns: repeat(2, 1fr); }
+.insta-foto { display: block; border-radius: var(--raio); overflow: hidden; box-shadow: var(--sombra); transition: transform .25s ease; aspect-ratio: 4 / 5; }
+.insta-foto:hover { transform: translateY(-3px); }
+.insta-foto img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 900px) { .insta-fotos { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
+@media (max-width: 619px) { .insta-fotos .insta-foto { flex: 0 0 72%; scroll-snap-align: center; } }
+
+/* ---------- Dicas: como marcar a barra ---------- */
+.dicas-grade { display: grid; grid-template-columns: 1fr; gap: 30px; }
+.dicas-intro { font-size: 17px; color: rgba(255, 255, 241, .88); margin-top: 16px; }
+.dicas-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.dicas-lista li { display: flex; gap: 18px; align-items: flex-start; padding: 18px 20px; border: 1px solid rgba(255, 255, 241, .18); border-radius: var(--raio); }
+.dica-num { font-family: var(--serif); font-size: 38px; font-weight: 600; line-height: .95; color: var(--marfim); flex: none; min-width: 46px; }
+.dicas-lista p { margin: 0; color: rgba(255, 255, 241, .9); font-size: 16px; }
+.dicas-lista b { color: var(--marfim); font-weight: 500; }
+.dicas-fim p { color: rgba(255, 255, 241, .9); font-size: 17px; margin-bottom: 18px; }
+.dicas-fim b { color: var(--marfim); font-family: var(--serif); font-size: 24px; font-weight: 600; }
+@media (min-width: 900px) {
+  .dicas-grade { grid-template-columns: .9fr 1.1fr; column-gap: 80px; align-items: start; }
+  .dicas-lista { grid-column: 2; grid-row: 1 / span 2; }
+  .dicas-fim { grid-column: 1; grid-row: 2; align-self: end; }
+}
+
+/* ---------- Frase no manifesto ---------- */
+.manifesto-chamada { font-family: var(--serif); font-style: italic; font-size: 23px !important; line-height: 1.3; color: var(--marfim) !important;
+  border-left: 2px solid rgba(255, 255, 241, .5); padding-left: 18px; margin: 26px 0 28px; }
+.dica-num, .passo-num { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+
+/* ---------- Avaliações do Google ---------- */
+.avaliacoes { background: var(--marfim-2); }
+.nota-google { margin-top: 14px; font-size: 16px; color: var(--texto-2); }
+.nota-google b { color: var(--texto); font-weight: 600; }
+.estrelas { color: #C9A34E; letter-spacing: 2px; }
+.depoimentos { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.depoimento { margin: 0; background: #fff; border-radius: var(--raio); padding: 28px 26px; box-shadow: var(--sombra); border: 1px solid rgba(220, 220, 198, .55); }
+.depoimento blockquote { border: 0; padding: 0; margin: 12px 0 16px; font-size: clamp(22px, 4.6vw, 27px); color: var(--verde); }
+.depoimento figcaption { font-weight: 500; color: var(--texto); font-size: 15px; }
+.depoimento figcaption span { font-weight: 300; color: var(--texto-2); }
+@media (min-width: 760px) { .depoimentos { grid-template-columns: 1fr 1fr; gap: 22px; } }
+.contatos a, .rodape-lista a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+/* alternância de fundos: história (marfim escuro) → avaliações (marfim) → Instagram (marfim escuro) */
+.avaliacoes { background: var(--marfim); }
+.avaliacoes .depoimento { background: var(--marfim-2); box-shadow: none; }
+#instagram { background: var(--marfim-2); }
+/* Avaliações: 3 cartões com inicial (no estilo do Google) */
+.dep-topo { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.dep-topo b { display: block; font-weight: 500; color: var(--texto); font-size: 15px; line-height: 1.2; }
+.dep-topo span:not(.avatar) { font-size: 13px; color: var(--texto-2); }
+.avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--verde); color: var(--marfim); display: grid; place-items: center;
+  font-family: var(--sans); font-weight: 500; font-size: 17px; flex: none; }
+.depoimento:nth-child(2) .avatar { background: #8A6E3B; }
+.depoimento:nth-child(3) .avatar { background: #55604F; }
+.depoimento blockquote { margin: 8px 0 0; }
+@media (min-width: 980px) { .depoimentos { grid-template-columns: repeat(3, 1fr); } }
+img.avatar { width: 46px; height: 46px; object-fit: cover; padding: 0; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(31, 42, 33, .15); background: var(--marfim-2); }
+.historia-texto b { font-weight: 600; color: var(--verde); }
+
+/* Botões flutuantes no celular: WhatsApp em cima, Instagram embaixo */
+.whats-flutuante { bottom: calc(86px + env(safe-area-inset-bottom)); }
+.insta-flutuante { position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 40; width: 56px; height: 56px;
+  border-radius: 50%; background: var(--verde); color: var(--marfim); border: 2px solid var(--marfim); display: grid; place-items: center;
+  box-shadow: 0 8px 22px rgba(31, 42, 33, .25); }
+.insta-flutuante svg.ic { width: 26px; height: 26px; stroke-width: 1.6; }
+@media (min-width: 900px) { .insta-flutuante { display: none; } }
+@media (max-width: 619px) { .rodape { padding-bottom: 168px; } .rodape-base { padding-right: 76px; } }
+
+/* Dicas em fundo claro (depois do manifesto verde) */
+.dicas.secao-clara .dicas-intro, .dicas.secao-clara .dicas-lista p, .dicas.secao-clara .dicas-fim p { color: var(--texto-2); }
+.dicas.secao-clara .dicas-lista li { background: #fff; border-color: rgba(220, 220, 198, .7); box-shadow: var(--sombra); }
+.dicas.secao-clara .dica-num, .dicas.secao-clara .dicas-lista b, .dicas.secao-clara .dicas-fim b { color: var(--verde); }
+#como-funciona .passo { background: #fff; }
+
+/* Sem a chamada final: alternância avaliações (marfim escuro) → Instagram (marfim) → história (marfim escuro) → rodapé */
+.avaliacoes { background: var(--marfim-2); }
+.avaliacoes .depoimento { background: #fff; box-shadow: var(--sombra); }
+#instagram { background: var(--marfim); }
+
+/* Manifesto como chamada final (depois das avaliações) */
+.avaliacoes { background: var(--marfim); }
+.avaliacoes .depoimento { background: var(--marfim-2); box-shadow: none; }
+.manifesto-texto .botao-grande { margin-top: 6px; }
+.manifesto-info { display: flex; align-items: center; gap: 8px; margin: 16px 0 0; font-size: 14px !important; color: rgba(255, 255, 241, .75) !important; }
+.manifesto-info svg.ic { width: 18px; height: 18px; flex: none; }
+
+
+/* Rodapé em 3 colunas no computador (no celular: só logo e contatos, como antes) */
+.rodape-desc, .rodape-sociais, .rodape-nav, .rodape-atend h3 { display: none; }
+@media (min-width: 900px) {
+  .rodape-grade { grid-template-columns: 1.3fr .7fr 1.2fr; gap: 56px; }
+  .rodape-desc { display: block; margin: 22px 0 0; max-width: 300px; font-size: 14.5px; line-height: 1.6; color: rgba(255, 255, 241, .7); }
+  .rodape-sociais { display: flex; gap: 10px; margin-top: 22px; }
+  .rodape-sociais a { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 241, .35); display: grid; place-items: center; color: var(--marfim); transition: background .2s ease; }
+  .rodape-sociais a:hover { background: rgba(255, 255, 241, .1); }
+  .rodape-sociais svg.ic { width: 20px; height: 20px; }
+  .rodape h3 { display: block; font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: rgba(255, 255, 241, .6); margin: 4px 0 18px; }
+  .rodape-nav { display: flex; flex-direction: column; gap: 12px; }
+  .rodape-nav a { text-decoration: none; color: rgba(255, 255, 241, .88); width: fit-content; }
+  .rodape-nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+/* Manifesto em 2 colunas, mais curto e alinhado pelo centro */
+@media (min-width: 900px) { .manifesto .manifesto-grade { align-items: center; } }
+.manifesto .manifesto-chamada { margin: 22px 0 26px; }
+.hero-foto img { object-position: 45% 40%; }
+
+/* ---------- Perguntas frequentes ---------- */
+.faq-grade { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.faq-lista { display: grid; gap: 10px; }
+.faq-lista details { background: #fff; border: 1px solid rgba(220, 220, 198, .7); border-radius: 14px; padding: 0 20px; box-shadow: 0 1px 2px rgba(31, 42, 33, .04); }
+.faq-lista summary { list-style: none; cursor: pointer; padding: 18px 30px 18px 0; position: relative; font-weight: 500; color: var(--texto); font-size: 16px; }
+.faq-lista summary::-webkit-details-marker { display: none; }
+.faq-lista summary::after { content: ''; position: absolute; right: 4px; top: 50%; width: 9px; height: 9px; border-right: 1.6px solid var(--verde); border-bottom: 1.6px solid var(--verde);
+  transform: translateY(-70%) rotate(45deg); transition: transform .2s ease; }
+.faq-lista details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+.faq-lista details p { margin: 0 0 18px; color: var(--texto-2); font-size: 15.5px; }
+.faq-lista details a { color: var(--verde); }
+@media (min-width: 900px) { .faq-grade { grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: start; } .faq-grade .cabecalho-secao { margin-bottom: 0; } }
+.hero-foto img { object-position: 50% 60%; filter: saturate(.9) contrast(1.02); }
+@media (max-width: 619px) { .hero-foto { aspect-ratio: 4 / 3.6; } .hero-foto img { object-position: 55% 78%; } }
+
+/* Dúvidas frequentes: faixa compacta que abre ao tocar */
+.faq-compacta { background: var(--marfim-2); padding: 44px 0; }
+.faq-caixa { background: #fff; border: 1px solid rgba(220, 220, 198, .8); border-radius: 18px; box-shadow: 0 1px 2px rgba(31, 42, 33, .04); }
+.faq-barra { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 22px; }
+.faq-barra::-webkit-details-marker { display: none; }
+.faq-barra-texto { display: flex; flex-direction: column; gap: 6px; }
+.faq-barra .etiqueta { margin: 0; font-size: 11px; }
+.faq-titulo { font-family: var(--serif); font-size: 25px; font-weight: 600; color: var(--verde); line-height: 1.15; }
+.faq-botao { flex-shrink: 0; display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: var(--verde); border: 1px solid var(--verde); border-radius: 999px; padding: 10px 16px; transition: background .2s, color .2s; }
+.faq-botao::after { content: ''; width: 7px; height: 7px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.faq-barra:hover .faq-botao { background: var(--verde); color: #fff; }
+.faq-botao-fechar { display: none; }
+.faq-caixa[open] .faq-botao-ver { display: none; }
+.faq-caixa[open] .faq-botao-fechar { display: inline; }
+.faq-caixa[open] .faq-botao::after { transform: translateY(2px) rotate(-135deg); }
+.faq-caixa > .faq-lista { padding: 4px 22px 0; }
+.faq-caixa .faq-lista details { background: var(--marfim); box-shadow: none; }
+.faq-rodape { margin: 0; padding: 18px 22px 22px; font-size: 14.5px; color: var(--texto-2); }
+.faq-rodape a { color: var(--verde); font-weight: 500; }
+@media (max-width: 480px) { .faq-titulo { font-size: 21px; } .faq-botao { padding: 9px 13px; font-size: 13px; } .faq-barra { padding: 18px; } .faq-caixa > .faq-lista { padding: 4px 14px 0; } .faq-rodape { padding: 16px 18px 20px; } }
+@media (min-width: 900px) { .faq-compacta { padding: 56px 0; } .faq-caixa { max-width: 860px; margin: 0 auto; } .faq-barra { padding: 26px 32px; } .faq-titulo { font-size: 30px; } .faq-caixa > .faq-lista { padding: 4px 32px 0; } .faq-rodape { padding: 20px 32px 28px; } }
+.faq-barra .etiqueta { white-space: nowrap; }
+@media (max-width: 480px) { .faq-barra { gap: 10px; } .faq-barra .etiqueta { letter-spacing: .2em; font-size: 10.5px; } .faq-titulo { font-size: 20px; } }
+
+/* Destaques com 4 itens */
+@media (min-width: 760px) and (max-width: 1099px) {
+  .destaques-grade { grid-template-columns: repeat(2, 1fr); row-gap: 26px; }
+  .destaque:nth-child(odd) { border-left: 0 !important; padding-left: 0 !important; }
+}
+@media (min-width: 1100px) { .destaques-grade { grid-template-columns: repeat(4, 1fr); gap: 24px; } .destaque + .destaque { padding-left: 24px; } .destaque b { font-size: 21px; } }
+/* Faixa de destaques volta a 3 itens */
+@media (min-width: 760px) { .destaques-grade { grid-template-columns: repeat(3, 1fr) !important; gap: 28px; } .destaque:nth-child(odd) { border-left: 0; padding-left: 0; } .destaque + .destaque { border-left: 1px solid rgba(255, 255, 241, .22) !important; padding-left: 28px !important; } .destaque b { font-size: 23px; } }
